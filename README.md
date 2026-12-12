@@ -48,8 +48,8 @@ La app está publicada en **https://saymon26-sistem.github.io/smartdelivery/**.
 
 - `vite.config.ts` usa `base: '/smartdelivery/'`, la subruta del repositorio en Pages. Si cambias el nombre del repositorio, cambia también la base.
 - El workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) corre las pruebas, compila y publica en cada push a `main`. Pages está configurado con **Source: GitHub Actions**.
-- `VITE_API_URL` sale de la variable del repositorio (**Settings → Secrets and variables → Actions → Variables**) y apunta a la API de pedidos publicada en Hugging Face Spaces. Si la cambias, vuelve a correr el workflow desde la pestaña **Actions** (botón *Run workflow*).
-- Los Spaces gratuitos se duermen si nadie los usa. Mientras la API despierta, Operaciones muestra "API sin respuesta · datos sintéticos" y la app sigue funcionando.
+- La versión publicada funciona **sin API**, solo con datos sintéticos. La API de pedidos (carpeta `contenedor/` del proyecto) no está publicada: Hugging Face exige un plan de pago para Spaces Docker y en producción iría en Azure Container Apps.
+- Para conectarla cuando exista una URL `https://`, crea la variable `VITE_API_URL` en **Settings → Secrets and variables → Actions → Variables** y vuelve a correr el workflow desde la pestaña **Actions** (botón *Run workflow*).
 
 ## Licencia de los datos
 
